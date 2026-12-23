@@ -1,0 +1,275 @@
+\documentclass[manuscript]{agujournal2019}
+\usepackage{lineno}
+\linenumbers
+
+\draftfalse
+
+\journalname{Water Resources Research}
+
+\begin{document}
+
+\title{Mechanisms underlying memory in hillslope groundwater storage and runoff}
+
+\authors{David N. Dralle\affil{1}, Daniella M. Rempe\affil{2}, W. Jesse Hahm\affil{3}, and William E. Dietrich\affil{4}}
+
+\affiliation{1}{Pacific Southwest Research Station, USDA Forest Service, Davis, CA, USA}
+\affiliation{2}{Department of Earth and Planetary Sciences, The University of Texas at Austin, Austin, TX, USA}
+\affiliation{3}{Department of Geography, Simon Fraser University, Burnaby, BC, Canada}
+\affiliation{4}{Department of Earth and Planetary Science, University of California, Berkeley, CA, USA}
+
+\correspondingauthor{David N. Dralle}{david.dralle@usda.gov}
+
+\begin{keypoints}
+\item Low flow is weakly sensitive to annual precipitation because hillslope groundwater drains rapidly at high storage
+\item Groundwater storage loss is comparable to catchment runoff during both storm recessions and seasonal drainage
+\item Storage at the onset of recession and drainage duration together explain low flow better than annual precipitation does
+\end{keypoints}
+
+\begin{abstract}
+In mountain watersheds of the seasonally dry American West, hillslopes store water in winter and release it to streams months later, sustaining low flow through dry summers. Low flow varies among years, but only partly with annual precipitation. What controls its sensitivity to, and memory of, precipitation? Measurements of hillslope groundwater storage can help, but are rare. Here we quantify groundwater storage and drainage at Rivendell, a steep northern California hillslope where an unconfined aquifer in weathered, fractured argillite overlies nearly impermeable fresh bedrock. Groundwater storage loss was comparable to catchment runoff during 68 wet-season recessions and through summer. Runoff increased nearly exponentially with storage, as expected where both saturated thickness and hydraulic conductivity increase as the water table rises. Peak storage increased somewhat with annual precipitation, but storage after the final groundwater response of the wet season did not. The remaining storage explained 86\% of the variance in subsequent runoff and, together with drainage duration, 82\% of the variance in log September 1 flow. Annual precipitation, by contrast, could not account for most of the variation in low flow over 35 years. Little recharge occurs until rainfall replenishes the storage deficit of the overlying vadose zone. Replenishment was generally reliable, but during extreme drought recharge was limited near the ridge, where the deficit is largest. Low flow is weakly sensitive to annual precipitation where the vadose zone is reliably replenished and groundwater drains rapidly. Greater sensitivity is expected where recharge is unreliable or where larger aquifers drain slowly.
+\end{abstract}
+
+\section*{Plain Language Summary}
+In the mountains of the western United States, most rain and snow falls in winter, yet streams keep flowing through dry summers because hillslopes store water and release it slowly. Does a wet winter lead to higher streamflow the following summer? We measured groundwater in the fractured bedrock beneath a forested hillslope in northern California. The volume of groundwater drained from the hillslope was comparable to streamflow, both after winter storms and through summer. Groundwater levels briefly peaked higher in wetter years. Late-summer streamflow depended mainly on how much groundwater remained after the last major storm and on the length of the dry season that followed. California's dry season is expected to lengthen as rain becomes more concentrated in midwinter, and a longer dry season could reduce late-summer streamflow more than modest changes in annual precipitation would. During extreme drought, the bedrock near the top of the hillslope was so dry that rain added little to groundwater. Summer streamflow should depend more strongly on annual precipitation where bedrock is not replenished every winter or where groundwater drains slowly.
+
+\section{Introduction}
+
+Mountain watersheds supply water to downstream ecosystems, cities, and farms. In the seasonally dry western United States, most precipitation falls in winter, when plants use little water, while water demand peaks in summer. Snowpack, soil, and weathered bedrock store water in winter and release it over the following months, sustaining forests and streamflow through the dry season \cite{Dralle2018,Klos2018,Hahm2019decoupling,Avanzi2020}. Mountain runoff fills the region's major reservoirs \cite{Lietal2017}, supplies the Colorado River \cite{UdallOverpeck2017}, and sustains summer habitat for salmon in the Pacific Northwest \cite{Mantua2010}. These watersheds are now being pushed into less familiar territory by warming, declining snowpack, wildfire, and more extreme precipitation \cite{mote2018dramatic,hallema2018burned,Carroll_2024,Swarr_2026}. Predicting how they will respond requires more than knowing how much rain or snow falls in a given year. It requires knowing where water is stored below ground, how those stores refill, and how quickly they drain.
+
+The sensitivity of low flow to annual precipitation varies among watersheds. Across the United States, low flows are generally less sensitive to precipitation than high flows are, and catchment storage is likely the main control on the difference \cite{AndersonB2024}. Low sensitivity can arise in two contrasting ways. In large, slowly draining aquifers, annual recharge is small relative to storage, and low flow is buffered against variation in any single year and may reflect recharge from previous years \cite{Tague2008,Tennant2024,Berghuijs2025}. Where the storage capacity of the vadose zone (the unsaturated soil and weathered bedrock above the water table) is small relative to annual rainfall, by contrast, the vadose zone is replenished in both wet and dry years, and dry-season water availability is decoupled from rainfall variability \cite{Hahm2019decoupling}. In both cases low flow is weakly sensitive to annual precipitation, but for different reasons.
+
+Groundwater storage beneath hillslopes is seldom measured, and its role in runoff generation is more often assumed than tested. Stormflow is commonly attributed to shallow soil water, and baseflow to a separate, deeper groundwater reservoir that drains slowly. Conceptual rainfall-runoff models represent storage and release without necessarily identifying the physical reservoirs involved \cite{KampfBurges2007}. Digital baseflow filters partition the hydrograph without measuring groundwater \cite{Kang2022}. Tracers show that stormflow is mostly pre-event water \cite{McDonnelletal2010,KlausMcDonnell2013,Brooks2025}, but alone they generally do not show where the water was stored. Machine-learning models can predict streamflow accurately without resolving the state of subsurface storage \cite{Luetal2021,nearing2021role}. Where boreholes are unavailable, storage is commonly inferred from streamflow \cite{Kirchner2009,dralle2023inferring} or water chemistry \cite{Johnson2023}. Such inferences extend to many more catchments than can be drilled, but their physical interpretation is difficult to evaluate without direct measurements of storage.
+
+The physics of hillslope aquifers have been the subject of extensive theoretical work. In forested mountains, infiltration capacities generally exceed rainfall intensities, and water reaches streams mainly by subsurface flow \cite{McDonnell2013}. Where permeable soil or weathered bedrock overlies a less permeable layer, recharge forms a relatively thin, unconfined aquifer that drains laterally to the stream, a geometry described by the hillslope Boussinesq equation \cite{Brutsaert1994,Troch2003,Troch2013}. Transmissivity increases with saturated thickness, and increases further where hydraulic conductivity increases toward the surface \cite{RuppSelker2005}, a behavior known in till soils as the transmissivity feedback \cite{Bishop2004,Bishop2011,Seibert2011}. Discharge is therefore a nonlinear function of storage, and one aquifer can produce both rapid stormflow at high water tables and slow baseflow at low water tables. Hillslope Boussinesq models are commonly formulated for a soil mantle over impermeable bedrock \cite{Troch2003,Hilberts2004,Troch2013}, although recent numerical work has considered recession from bedrock hillslopes \cite{Roques2022}. The same physics may hold where the aquifer lies within weathered bedrock above fresh bedrock, and may therefore be more widely relevant than soil-based formulations suggest.
+
+Few studies have tested hillslope groundwater theory by mass balance, because few steep hillslopes have the borehole records and hydrogeologic parameters needed to compare groundwater storage loss with runoff volume across storms, seasons, and years. Most field studies of bedrock groundwater have instead documented water-table or tracer responses. In a steep catchment in the Oregon Coast Range, tracers applied during sprinkler experiments moved rapidly through bedrock to the outlet, and bedrock flow returned to the colluvium and sustained shallow subsurface flow \cite{AndersonS1997}. Piezometers in the same catchment recorded rapid pressure responses in shallow fractured bedrock, and fracture flow contributed substantially to both stormflow and seasonal variation in baseflow \cite{Montgomery2002}. In bedrock wells at Maimai, New Zealand, the water table responded to storms but remained below the soil--bedrock interface. Bedrock groundwater was therefore inferred not to feed lateral stormflow in the soil, but to reach the stream by deeper flow paths whose discharge was not measured \cite{Gabrielli2012}. In weathered shale in the Rocky Mountains of Colorado, hydraulic measurements to 10 m depth and a water balance were reconciled by a transmissivity feedback during snowmelt \cite{Tokunaga2019}.
+
+A nonlinear relation between groundwater storage and discharge should also limit the sensitivity of low flow to annual precipitation. The recharge ratio, defined as groundwater recharge per unit of precipitation \cite{Jasechko2014,dralle2023inferring}, is low until seasonal rainfall has largely replenished the storage deficit of the vadose zone \cite{RempeDietrich2018,Hahmetal2019,Hahmetal2022,SchmidtRempe2020,Lapidesetal2024}. As the water table rises into more transmissive rock, drainage accelerates and limits further accumulation of groundwater. Groundwater storage at the end of the wet season may then be only weakly related to annual precipitation, and low flow should depend on the remaining storage and the duration of drainage. Sensitivity should be greater where the vadose-zone deficit is not replenished and recharge is limited, or where larger aquifers drain slowly and retain recharge from wet years.
+
+We investigate these ideas at Rivendell, a forested 4000 m$^2$ hillslope underlain by 4--25 m of weathered argillite that thickens upslope \cite{Salve2012,Rempe2016Thesis,RempeDietrich2018}. Earlier work documented rapid wetting and groundwater responses beneath a thick vadose zone \cite{Salve2012}, as well as seasonal storage of rock moisture above the water table \cite{RempeDietrich2018}. Using borehole observations, drilling records, neutron-probe profiles, and streamflow, we ask how storage, refilling, and drainage set the sensitivity of low flow to annual precipitation. We first compare groundwater storage loss with runoff during wet-season recessions and summer drainage. We then ask how much more groundwater the hillslope stores in wet years, how much remains at the end of the wet season, and how the remaining storage and drainage duration relate to low flow.
+
+\section{Methods}
+
+\subsection{Study Site}
+
+Rivendell (39.729$^\circ$N, 123.644$^\circ$W) is a steep, north-facing, 4000 m$^2$ hillslope in the University of California Angelo Coast Range Reserve, approximately 240 km north of San Francisco (Figure \ref{fig:site_map}). The hillslope averages 32$^\circ$ and drains to Elder Creek at 392 m above sea level, near the mouth of its 17 km$^2$ watershed. A United States Geological Survey gauge just upstream of Rivendell has operated since 1965 (Station 11475560).
+
+The site has warm, dry summers and cool, wet winters, with little snow. Across water years 2013--2025, mean annual precipitation was 1957 mm and its coefficient of variation was 0.39. Most rain falls between October and May. The old-growth forest includes Douglas-fir (\emph{Pseudotsuga menziesii}), live oaks, tanoak, Pacific madrone, and California bay. Douglas-fir is the dominant emergent canopy species, reaching 55--60 m; the other species form a lower canopy near 20 m \cite{Woudenberg2010}.
+
+The hillslope is underlain by nearly vertically dipping argillite of the Coastal Belt Franciscan complex \cite{McLaughlin2000,Jayko1989,ErnstMcLaughlin2012}. Thin soil and saprolite overlie weathered fractured argillite, which thickens upslope above dense, less-fractured bedrock (Figure \ref{fig:rempe_cross_section}). Drilling observations and modified penetration resistance tests distinguish these materials and their relative mechanical strength \cite{Rempe2016Thesis}. Seasonal groundwater fluctuations occupy fractured bedrock above perennially saturated fresh bedrock. Site history, geological context, and borehole methods are given in Text S1 and Table S1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_1.png}
+\caption{Site map showing the Rivendell hillslope within the Elder Creek watershed and its regional setting in northern California. The map identifies the instrumented Rivendell hillslope, Elder Creek, and the California location of the field site. Red marks in the insets locate the next, more detailed map, and well colors match those in later figures.}
+\label{fig:site_map}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_2.png}
+\caption{Hillslope cross section showing hydrologic and weathering characterization through Wells 1, 3, 6, 10, 15, and 16. Colored circles show log-transformed modified penetration resistance, light and dark gray shading distinguish weathered fractured argillite from dense unweathered argillite, and blue shading shows the seasonally saturated zone. Reproduced from \citeA{Rempe2016Thesis}, Figure 4.7, with permission.}
+\label{fig:rempe_cross_section}
+\end{figure}
+
+\subsection{Precipitation}
+
+Precipitation is measured at a 5-minute temporal resolution at the adjacent Meadow weather station (approximately 200 m from the Rivendell hillslope) and aggregated to daily totals for this analysis. The station record is a composite of two overlapping instruments to ensure continuity. A Campbell Scientific TE525 rain gauge was initially installed in 2008, but began exhibiting sensor degradation by 2014. It was replaced in 2015 with a newer Campbell Scientific TB4 rain gauge. While both instruments currently operate, the TB4 is considered the more accurate standard; therefore, the station composite switches from the TE525 to the TB4 at the beginning of the 2016 water year (October 1, 2015). For all analyses, we used the station total when at least 274 of 288 expected 5-minute observations were available for a day (at least 95\% coverage). PRISM daily precipitation supplied the record before station observations began and filled 45 incomplete station days. Water years are defined as October 1 through September 30.
+
+\subsection{Groundwater and Streamflow}
+
+Monitoring boreholes extend through weathered bedrock into fresh bedrock. Their upper portions are lined with solid PVC and sealed at the ground surface with cement grout to prevent preferential inflow along the annulus. Below the seal, continuously slotted PVC connects the boreholes to saturated weathered bedrock.
+
+Vented submersible pressure transducers (Campbell Scientific CS450 and CS451) recorded water levels at 5- to 15-minute intervals. Periodic electronic water-level measurements checked the continuous records. Step offsets introduced by transducer removal and replacement were corrected during processing; where needed, a six-hour rolling median removed high-frequency noise and short maintenance anomalies.
+
+Daily streamflow at USGS gauge 11475560 provides the catchment-scale comparison. Discharge was expressed as runoff depth over the approximately 17 km$^2$ contributing area. Rivendell drains directly to Elder Creek below the gauge. The comparison therefore asks whether storage change on one hillslope is consistent with runoff from the watershed around it.
+
+\subsection{Vadose-Zone Moisture}
+
+We used CPN 501DR and 503DR Hydroprobes to measure moisture at approximately 0.305 m depth intervals in PVC-lined boreholes. Counts were converted to volumetric water content using calibrations for each instrument and inter-calibrations \cite{RempeDietrich2018}. Bedrock storage change was integrated over fixed, repeatedly sampled intervals below 0.75 m at nine wells, relative to October 25, 2015. Surveys that did not span the interval, contained gaps greater than two measurement intervals (0.61 m), or intersected groundwater were excluded. For each well, we fit storage against cumulative water-year precipitation with a line that rises and then levels off. The plateau estimates how much water the monitored bedrock stores each wet season. Adding the average soil storage at the site, 60 mm, to the plateau gave the combined storage of soil and monitored bedrock, $S_{vz}$. These estimates describe the monitored intervals; methods, bounds, and fits are given in Text S2, Table S2, and Figure S1.
+
+\subsection{Groundwater Storage and Runoff}
+
+We compared groundwater drawdown with cumulative runoff during summer drainage and isolated wet-season recessions. A hydrologically conditioned DEM supplied distances from wells to the stream; surveyed well elevations supplied groundwater elevations. The profile length, $L$, extends from the channel to ridge Well 15. Well 16, beyond the ridge, was excluded. For the comparisons of storage loss with runoff in summer and in the wet season, groundwater records were averaged daily and complete interior gaps of seven days or less were linearly interpolated.
+
+For summer drainage, a constrained quadratic described the water-table profile:
+\begin{equation}
+h(x,t)=ax^2+bx+c,
+\label{eq:wt_profile}
+\end{equation}
+with zero hydraulic gradient at the ridge, $\partial h/\partial x=0$ at $x=L$, which treats the ridge as a no-flow boundary, as in hillslope Boussinesq models \cite{Troch2003}. The mean decline of the water table across the hillslope between $t_1$ and $t_2$ was
+\begin{equation}
+\Delta\bar h=\frac{1}{L}\int_0^L[h(x,t_1)-h(x,t_2)]\,dx,
+\label{eq:mean_drawdown}
+\end{equation}
+assuming uniform cross-slope width. The summer profile used Wells 1, 3, 5, 6, 7, 10, and 15. Wet-season water tables have more irregular shapes, so event drawdown was the arithmetic mean of the observed declines at those seven wells. For comparison, we also applied the arithmetic mean to the summer recession. Groundwater storage loss was
+\begin{equation}
+\Delta S_{gw}=1000\,n_e\,\Delta\bar h,
+\label{eq:gw_storage}
+\end{equation}
+where $n_e$ is effective drainable porosity, $\Delta\bar h$ is in meters, and $\Delta S_{gw}$ is in millimeters.
+
+We used $n_e=0.05$ as a working estimate for weathered, fractured argillite \cite{Rempe2016Thesis} and examined 4--6\% as an illustrative sensitivity range. This value lies at the upper end of the specific yields tabulated for shale, 0.5--5\% \cite{WoessnerPoeter2020}, which is plausible for weathered, fractured rock. Site NMR measurements support substantial dynamic storage in fractures: \citeA{SchmidtRempe2020} interpreted a seasonal range in water content of 0.108 as a minimum fracture porosity, conditional on that water being held in fractures. A lower bulk value allows for retained water and less-fractured rock at depth, although these observations do not directly measure saturated specific yield.
+
+The summer comparison used water levels on April 2 and September 1, 2025, with runoff summed from April 2 through August 31. April 2 was the day of maximum transect storage after the last storm of the season that raised groundwater (Section \ref{sec:initial_storage}), so the interval spans the full seasonal recession. We also calculated an apparent storage coefficient,
+\begin{equation}
+C_a=\frac{\sum_{t_1\leq t<t_2}Q(t)\,\Delta t}{1000\,\Delta\bar h},
+\label{eq:ne_inferred}
+\end{equation}
+where $Q(t)$ is daily runoff (mm d$^{-1}$) and $\Delta t=1$ day. Weekly coefficients used 20 complete seven-day intervals between April 9 and August 27; the integrated coefficient was total runoff divided by total drawdown over those intervals. This comparison depends on how well the hillslope represents the catchment, and on recharge during drainage, groundwater evapotranspiration, and lateral exchange. It tests whether storage loss and runoff are consistent. $C_a$ equals drainable porosity only if the hillslope is representative and those fluxes are negligible.
+
+For wet-season events, we retained complete 5--40 day rainless spells beginning in November--May, defining a rain day as precipitation exceeding 1 mm. Drawdown extended from 00:00 on the first rainless day to 00:00 following the final rainless day; runoff was summed over the same interval. Events with missing endpoint observations at any target well or nonpositive mean decline were excluded. Agreement between storage loss and runoff was summarized by Nash--Sutcliffe efficiency (NSE) relative to the 1:1 expectation.
+
+\subsection{Precipitation Sensitivity}
+
+We related annual low flow to total October--September precipitation. For each complete water year, low flow was the minimum daily Elder Creek runoff between May 1 and December 1. Minima could occur after September 30; rainfall after that date and before a later minimum never exceeded 3.30 mm. Pearson correlation and the precipitation elasticity of low flow, the slope of log minimum runoff against log precipitation, summarized the relationship across 35 water years (1991--2025). Over the same years we tested three further predictors of minimum runoff and of September 1 flow: the previous year's precipitation, April--June precipitation, and days from the last storm of at least 25 mm to September 1, with storms grouped as in Text S3. Thresholds of 10--100 mm were also examined.
+
+We also related groundwater peaks at each well to cumulative precipitation from October 1 through the peak date. Peaks were the shallowest daily median depth between November 1 and May 31, requiring at least 150 valid days. Implausibly shallow depths ($<$ 0.5 m), peaks on either search boundary, and Well 15 in WY2014 were excluded; the latter contained an abrupt 2.6 m record step. Ordinary least-squares regressions required at least four qualifying years per well; Well 2 had two. For comparison, groundwater and vadose-zone records from WY2016 and WY2021 were plotted alongside daily streamflow and precipitation envelopes (Figure S2).
+
+\subsection{Initial Groundwater Storage and Subsequent Flow}
+\label{sec:initial_storage}
+
+We tested whether groundwater storage at the final detected groundwater response explains subsequent runoff in eight complete years, and whether annual precipitation explains that initial storage. This analysis used a fixed six-well transect (Wells 1, 3, 5, 7, 10, and 15), retaining the quadratic profile and $n_e=0.05$ above. Daily means required at least 12 hourly observations, with no further gap filling. Storage was expressed relative to one fixed profile constructed from each well's median August--September 2015 level.
+
+The operational recession start followed the final January--June rainfall event totaling at least 10 mm that raised groundwater by at least 0.05 m at three or more wells. At least four wells had to have adequate observations. The start was the day of maximum storage within seven days after the event, considering only days with a complete transect; initial storage, $S_0$, was its centered three-day median. Text S3 gives event grouping and completeness criteria. Defining the start by groundwater response allows later rainfall and recharge that do not reverse drawdown. For comparison, peak storage, $S_{peak}$, was the maximum centered three-day median of storage on days with a complete transect between November 1 and May 31.
+
+We used September 1 as a common endpoint, summing daily runoff, $V$, from the start through that date and taking the August 31--September 2 median as September 1 flow, $Q_{Sep}$. September 1 storage, $S_{Sep}$, was the corresponding three-day median. A fixed date avoids having to identify the first groundwater response of the following wet season, and little drainage remains after it: runoff between September 1 and the annual minimum was 0.4--8.5 mm in the eight years, or 1--7\% of $V$. September 1 flow precedes the annual minimum, which typically falls in late September or early October, and is strongly correlated with it across the 35 water years ($r=0.84$ in log space). We fit ordinary least-squares models of $S_{peak}$ and $S_0$ as functions of annual precipitation, and of $V$ as a function of $S_0$, with and without rainfall after the start. We also compared daily runoff with daily transect storage from each start through September 1, pooling the eight recessions. Finally, we related log flow to initial storage and elapsed drainage time, $T$, the number of days from the start to September 1:
+\begin{equation}
+\ln Q_{Sep}=\beta_0+\beta_S S_0+\beta_T T,
+\label{eq:lowflow_model}
+\end{equation}
+with flow expressed in mm d$^{-1}$, storage in mm, and time in days. All annual fits used the same eight years (Table S3); $R^2$ for the low-flow model was calculated in log space, and we report an exact permutation $p$ value alongside the parametric one. With eight years, these fits test whether the observations are consistent with a storage and drainage interpretation.
+
+\section{Results}
+
+\subsection{Summer Groundwater Storage Loss and Runoff}
+
+A single summer recession illustrates how storage loss compares with runoff; the interannual analysis below extends the comparison to eight years. Over the April 2--September 1, 2025 recession (Figure \ref{fig:combined_gw_flow}), net groundwater storage loss was 207.0 mm for $n_e=0.05$, compared with 225.7 mm of runoff. Leaving out one well at a time gave 189.7--249.0 mm of storage loss; varying $n_e$ from 4\% to 6\% gave 165.6--248.4 mm. Averaging the declines at the seven wells, instead of fitting a quadratic profile, gave 232.6 mm. The interval received 83.0 mm of precipitation, none of which produced a groundwater response at three or more wells. Most of the rain was probably retained in the drying vadose zone, with limited recharge. With the fitted profile, WY2025 was the only one of the eight years in which runoff exceeded storage loss.
+
+The apparent storage coefficient declined from approximately 10\% early in the recession to below 2\% in July and August (Figure \ref{fig:combined_gw_flow}d). The coefficient integrated over the weekly intervals was 5.32\%. Thus, less runoff accompanied each unit of drawdown as the water table fell.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/figure_3.pdf}
+\caption{Bedrock groundwater storage and catchment streamflow during the April 2--September 1, 2025 recession. \textbf{(a)} Hillslope cross section using surveyed well elevations, with constrained quadratic water-table profiles on April 2 (solid blue) and September 1 (dashed dark blue). Upward and downward triangles mark water levels on the two dates. \textbf{(b)} Daily groundwater depths, labeled by well; triangles mark the two storage bounds, and the annotation gives groundwater storage loss for $n_e=0.05$. \textbf{(c)} Daily Elder Creek runoff on a logarithmic scale. Shading shows runoff summed from April 2 through August 31 and is labeled with cumulative runoff. The gray dashed line in (b) and (c) marks the integration start. \textbf{(d)} Weekly apparent storage coefficients for 20 complete 7-day intervals between April 9 and August 27. The dashed line is the coefficient integrated over these weekly intervals (5.32\%). Apparent coefficients assume representative hillslope drawdown and omit recharge, groundwater evapotranspiration, and net lateral exchange.}
+\label{fig:combined_gw_flow}
+\end{figure}
+
+\subsection{Wet-Season Groundwater Storage Loss and Runoff}
+
+Streamflow peaks and recessions closely tracked groundwater responses to winter storms despite meters to tens of meters of unsaturated, fractured rock above the water table (Figure S2). Across 68 rainless periods lasting 5--40 days, estimated groundwater storage losses agreed with runoff volumes (NSE = 0.80 relative to the 1:1 line; Figure \ref{fig:gw_streamflow_events}). The summer and winter comparisons are both consistent with groundwater in the hillslope aquifer supplying runoff after storms and through the dry season.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/figure_4.pdf}
+\caption{Net groundwater storage loss and runoff during 68 rainless periods lasting 5--40 days and beginning in November--May. Storage loss uses mean drawdown across the seven target wells and assumed $n_e=0.05$. The dashed line marks 1:1 agreement assuming that the hillslope represents the catchment (NSE = 0.80). Darker symbols indicate longer rainless periods.}
+\label{fig:gw_streamflow_events}
+\end{figure}
+
+\subsection{Precipitation Sensitivity of Low Flow and Groundwater Peaks}
+
+Across 35 complete water years, minimum runoff was moderately correlated with water-year precipitation (Pearson $r=0.47$, $p=0.005$; Figure \ref{fig:low_flow_correlation}). The precipitation elasticity of low flow was 0.46 (95\% CI 0.17--0.76): a 10\% difference in annual precipitation corresponded to a difference of about 5\% in minimum runoff. Annual precipitation explained about a quarter of the variance in either form ($R^2=0.22$ linear, 0.24 log-log). Minimum runoff nonetheless varied 3.5-fold between its lowest and highest years, about as much as annual precipitation (3.3-fold). With an elasticity of 0.46, that range in precipitation accounts for only about a 1.7-fold range in minimum runoff, so most of the variation in low flow was unrelated to the annual total.
+
+Low flow also depended on the timing of rainfall (Table \ref{tab:predictors}). April--June precipitation explained 43\% of the variance in log September 1 flow, compared with 28\% for annual precipitation; with both included, annual precipitation was not significant ($p=0.15$). Days since the last storm of at least 25 mm explained about a quarter of the variance in either measure of low flow, and 44\% together with annual precipitation, with both terms significant ($p<0.01$). Other storm thresholds gave 18--33\% for September 1 flow. Drier years also tended to have more days between the last large storm and September 1 ($r=-0.41$ between log annual precipitation and days since the last storm of at least 50 mm). The previous year's precipitation added nothing once precipitation in the current year was included, for either minimum runoff ($p=0.94$, $n=34$) or September 1 flow ($p=0.88$). Even the best model in Table \ref{tab:predictors} left more than half of the variance in low flow unexplained ($R^2=0.47$). The amount and timing of precipitation are therefore not sufficient to predict low flow.
+
+\begin{table}[htbp]
+\centering
+\caption{Share of the variance ($R^2$) in log low flow explained by annual precipitation and by the timing of rain, water years 1991--2025 ($n=35$). Precipitation is log-transformed. Days are counted from the last storm of at least 25 mm to September 1. No predictor or pair of predictors explains more than half of the variance.}
+\label{tab:predictors}
+\begin{tabular}{lcc}
+\hline
+\textbf{Predictor} & \textbf{Minimum runoff} & \textbf{September 1 flow} \\
+\hline
+Annual precipitation & 0.24 & 0.28 \\
+April--June precipitation & 0.24 & 0.43 \\
+Days since last storm & 0.27 & 0.24 \\
+Annual and April--June precipitation & 0.30 & 0.47 \\
+Annual precipitation and days since last storm & 0.44 & 0.44 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/figure_5.pdf}
+\caption{Water-year precipitation and annual low flow, water years 1991--2025 ($n=35$). \textbf{(a)} Recession hydrographs from April 1 to the minimum daily runoff between May 1 and December 1; circles mark the minima. \textbf{(b)} Minima against preceding October--September precipitation on logarithmic axes. The dashed line is the least-squares fit in log space, whose slope is the elasticity. Rainfall after September 30 and before each minimum never exceeded 3.30 mm. Color indicates water-year precipitation in both panels, on the scale also used in Figure \ref{fig:recession_reporting}.}
+\label{fig:low_flow_correlation}
+\end{figure}
+
+At seven of nine wells, the seasonal groundwater peak was significantly shallower in years with more precipitation before the peak (Figure \ref{fig:groundwater_max}). The relationship was strong at upslope Well 15 ($n=11$, $r=-0.85$, $p<0.001$). The increase in peak storage was equivalent to only about 5\% of the additional precipitation, but was not small relative to the aquifer: transect peak storage ranged from 154 to 308 mm among the eight years analyzed below. In dry WY2021, groundwater at Well 15 rose little, while downslope wells responded to individual storms (Figure S2). Combined storage in soil and monitored bedrock spans approximately 140--540 mm across the hillslope and is largest at Well 15 (Table S2), and groundwater generally became more responsive as the vadose zone filled (Figure S1).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/figure_6.pdf}
+\caption{Relationship between cumulative water-year precipitation through the seasonal groundwater peak and peak groundwater depth. Each point is the shallowest valid daily median depth between November 1 and May 31 for one well in one season with at least 150 daily observations; peaks on either search boundary and the Well 15 record for WY2014, which contained an offset, are excluded. Panels are ordered from the stream to the ridge, and each spans 13 m of depth so that slopes can be compared directly. Lines show ordinary least-squares regressions for each well (solid where $p<0.05$, dashed gray otherwise); sample size and $p$ value are given above each panel. Smaller depths indicate shallower groundwater.}
+\label{fig:groundwater_max}
+\end{figure}
+
+\subsection{Initial Storage, Runoff Volume, and Low Flow}
+
+Across eight complete years, peak groundwater storage increased with annual precipitation, by about 5 mm per 100 mm ($R^2=0.70$, $p=0.009$; Figure \ref{fig:recession_reporting}a). Initial storage, after the final groundwater response of the wet season, was unrelated to annual precipitation ($R^2=0.07$, $p=0.53$). Storage declined by 9--155 mm between the seasonal peak and the final response, and declined most when the two were separated by many days: by 155 and 138 mm in WY2016 and WY2017 (42 and 107 days), against 9 mm in WY2015 (3 days). The WY2025 transect was complete on 136 days and missed parts of December through early February, so its peak is a minimum estimate; excluding that year gave $R^2=0.78$.
+
+Initial storage explained 86\% of the variation in subsequent runoff through September 1 ($p<0.001$; Figure \ref{fig:recession_reporting}b). Runoff increased by 1.44 mm per mm of initial storage (95\% CI 0.85--2.03), with an intercept of $-128$ mm. Adding rainfall after the start raised $R^2$ to 0.92: runoff increased by 0.32 mm per mm of later rainfall ($p=0.09$), and the storage slope decreased to 1.32. Runoff equaled 48--113\% of the estimated storage loss between the start and September 1 (median 79\%). Estimated storage loss exceeded runoff in seven of eight years, by 20--74 mm. The excess was about a fifth of the storage loss in four of those years, 9\% in WY2015, and largest in WY2016 (38\%) and the drought year WY2021 (52\%). In WY2025, runoff exceeded storage loss by 26 mm (13\%).
+
+From each start through September 1, daily runoff followed a common relation with transect storage (1133 days; $R^2=0.97$ for log runoff; Figure \ref{fig:recession_reporting}c). Slopes fitted to individual years ranged from 0.025 to 0.030 mm$^{-1}$. Daily values are serially correlated, so this $R^2$ describes a shared trajectory and is not a significance test. Across years, September 1 flow increased with September 1 storage ($R^2=0.70$, $p=0.010$), and September 1 storage decreased with drainage duration ($p=0.004$).
+
+Initial storage and drainage duration together explained variation in September 1 flow ($R^2=0.82$, adjusted $R^2=0.74$, $p=0.014$; exact permutation $p=0.019$; Figure \ref{fig:recession_reporting}d). Flow increased with initial storage ($\beta_S=0.00532$ mm$^{-1}$, $p=0.024$) and decreased with duration ($\beta_T=-0.00853$ d$^{-1}$, $p=0.009$); the fitted intercept was $-1.976.$ Neither predictor alone explained as much ($R^2=0.19$ for storage, 0.45 for duration), nor did annual precipitation ($R^2=0.35$). The final response occurred between February 10 and May 23, leaving 101--203 days to September 1. For example, WY2015 and WY2019 began with similar storage (217 and 209 mm), but WY2015 had 102 more days to drain and approximately half the September flow (0.090 versus 0.186 mm d$^{-1}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics{figures/figure_7.pdf}
+\caption{Groundwater storage, runoff, and low flow for eight complete water years. \textbf{(a)} Seasonal peak storage (open circles, solid line) and storage after the final detected groundwater response, $S_0$ (filled circles, dashed line), as functions of water-year precipitation. Vertical lines join the two values for each year. \textbf{(b)} Cumulative runoff from the final response through September 1 as a function of $S_0$. Lines in (a) and (b) are ordinary least-squares fits. \textbf{(c)} Daily runoff and transect storage from each final response through September 1; circles mark September 1, and the dashed line is the pooled fit to log runoff. \textbf{(d)} Observed and fitted September 1 flow using initial storage and elapsed drainage time (Equation \ref{eq:lowflow_model}); the dashed line is 1:1 and $R^2$ is calculated in log space. Symbols and lines are colored by water-year precipitation on the scale used in Figure \ref{fig:low_flow_correlation}. Storage is an anomaly from a common fixed reference on a six-well transect. The WY2025 peak is a minimum estimate.}
+\label{fig:recession_reporting}
+\end{figure}
+
+\section{Discussion}
+
+\subsection{Groundwater Storage and Runoff Generation}
+
+Our observations challenge the view that shallow soil water drives stormflow while a separate, deeper groundwater reservoir sustains baseflow. Groundwater storage loss was comparable to catchment runoff during both storm recessions and summer drainage (Figures \ref{fig:combined_gw_flow} and \ref{fig:gw_streamflow_events}), and daily runoff followed a common relation with storage in all eight years (Figure \ref{fig:recession_reporting}c). The comparison concerns hydraulic response, not water age, because storms can raise the water table by displacing older stored water \cite{McDonnellBeven2014,Golla2022}. Digital baseflow filters assign only the slow component of the hydrograph to groundwater, and thus exclude stormflow generated by groundwater by assumption \cite{Kang2022}. Direct measurements of drawdown require no such partitioning. Our results extend earlier observations of rapid movement of rock moisture and groundwater response at the site \cite{Salve2012}, and agree with evidence that bedrock permeability and weathering structure govern storage and release in other upland watersheds \cite{Gabrielli2012,Haleetal2016}.
+
+The relation between storage and runoff is consistent with an unconfined aquifer draining over a boundary of low permeability, as represented by the hillslope Boussinesq equation. Penetration resistance increases from weathered argillite into dense fresh bedrock (Figure \ref{fig:rempe_cross_section}; Table S1), and log runoff increased linearly with storage, as expected where transmissivity increases exponentially with water-table height \cite{BevenKirkby1979,Troch2013}. When storage loss equals runoff, an exponential storage--discharge relation corresponds to a recession exponent of 2, close to the values of 2.1--2.2 that \citeA{Kirchner2009} obtained from streamflow recessions at Plynlimon, Wales. Kirchner inferred storage from streamflow; at Rivendell, storage was measured independently. An increase in saturated thickness alone would not produce the observed relation. A horizontal Boussinesq aquifer with uniform conductivity has a late-time recession exponent of 1.5, which approaches 2 only as conductivity increases more steeply toward the surface \cite{RuppSelker2005}. The decline in the apparent storage coefficient through summer likewise indicates drainage from progressively less fractured rock. Rivendell departs from the simplest Boussinesq hillslope in two respects: recharge passes through a vadose zone that is meters to tens of meters thick, and conductivity and drainable porosity vary with depth. Both can modify storage and recession behavior \cite{Dralle2014,RuppSelker2005}.
+
+A constant effective porosity simplifies an aquifer in which drainable porosity decreases with depth, and may explain why runoff increased by more than 1 mm per mm of initial storage across years. A fixed $n_e$ underestimates storage high in the fractured profile and overestimates storage at depth, and years with a higher initial water table therefore release more water than estimated. The negative intercept reflects the storage datum, a late-summer 2015 water table, which is not the level at which drainage ceases. Estimated storage loss exceeded runoff in most years. Groundwater evapotranspiration, drainable porosity below 0.05 at depth, and thicker weathered rock at Rivendell than in the catchment on average would each produce an excess. Because the estimates also omit recharge, lateral exchange, and delayed drainage from the vadose zone, storage loss and runoff should not be expected to balance at every stage of a recession.
+
+We cannot test directly how well a 4000 m$^2$ hillslope represents a 17 km$^2$ catchment, but three observations support the comparison. Rivendell and the Elder Creek watershed share the Coastal Belt bedrock. The effective porosity came from borehole and core observations and was not calibrated to runoff, yet storage loss was comparable to runoff across 68 wet-season events. Daily catchment runoff followed a common relation with hillslope storage in eight separate years. A hillslope unlike the rest of its catchment would be unlikely to track catchment runoff in volume, across events, and across years. Nonetheless, Rivendell is one north-facing slope, and slopes of different size, with thinner or thicker weathered rock, will store and release different amounts of water.
+
+\subsection{Sensitivity of Low Flow to Annual Precipitation}
+
+Low flow at Elder Creek varies more than threefold among years, but annual precipitation explains only about a quarter of the variance. Peak groundwater storage increased with annual precipitation, but the increase did not persist to the end of the wet season (Figure \ref{fig:recession_reporting}a). As the water table rises into more transmissive rock, additional recharge is discharged rather than stored. Runoff doubled with each 26 mm of groundwater storage (Figure \ref{fig:recession_reporting}c), and the drainage rate therefore slows as the aquifer drains. The first 26 mm below a groundwater storage of 200 mm drained in 1--5 days, whereas the first 26 mm below 100 mm took 23--41 days. Seasonal peaks differed by more than 150 mm among years, yet by September 1 storage had converged to within about 50 mm (Table S3).
+
+Low flow depended instead on initial storage and drainage duration. WY2015 and WY2019 began with similar storage, but the final storm of WY2019 came later and left 102 fewer days of drainage, and September flow was about twice as high. The 35-year record supports the same interpretation. April--June precipitation explained more of the variance in September flow than annual precipitation did (Table \ref{tab:predictors}), and the previous year's precipitation added no explanatory power.
+
+Reliable recharge also limits sensitivity. Seasonal rainfall generally replenishes the storage deficit of the vadose zone, after which the recharge ratio increases \cite{Salve2012,RempeDietrich2018,Hahmetal2019,Hahmetal2022}. A water balance for Elder Creek is consistent with reliable replenishment of the vadose zone. \citeA{Dralle2018} estimated the volume of storage that does not drive streamflow, and interpreted it as dynamic, unsaturated storage. From 2009 to 2016, annual precipitation varied 2.6-fold (coefficient of variation 0.31), but the annual maximum in dynamic, unsaturated storage varied less (coefficient of variation 0.18), as expected if vadose-zone storage approaches its capacity in both wet and dry years. Extreme drought is an exception. In WY2021, groundwater rose little at Well 15, near the ridge, where the vadose-zone storage deficit is largest (Table S2), and peak groundwater storage and September flow were the lowest of the eight years. Larger upslope deficits are consistent with the thicker weathering profile and with previously inferred spatial patterns of recharge \cite{dralle2023inferring}. Plant water use and slow drainage from unsaturated rock can both contribute to the deficit, but their relative importance remains an open question.
+
+Drought can therefore reduce low flow without a groundwater deficit inherited from the previous year. The wet season tends to end earlier in dry years, which lengthens drainage (203 days in WY2015), and incomplete replenishment of the vadose zone reduces recharge (WY2021). More generally, low flow should be more sensitive to annual precipitation where vadose-zone deficits are rarely replenished, because precipitation then strongly controls how much recharge the aquifer receives, or where larger aquifers drain slowly and retain recharge over several years.
+
+The importance of drainage duration implies that low flow may respond more to the length of the dry season than to modest changes in annual precipitation. In California, the onset of the rainy season has been delayed by about a month since the 1960s \cite{Lukovic2021}, and climate models project that precipitation will become more concentrated in midwinter, with only modest changes in the annual mean \cite{Swain2018}. An earlier end to the wet season would lengthen drainage before September 1, and a later onset would extend the recession into autumn. At a given initial storage, ten additional days of drainage corresponded to an 8\% decrease in September 1 flow, whereas a 10\% decrease in annual precipitation corresponded to a 5\% decrease in minimum runoff. The comparison is only indicative, because the first estimate rests on eight years and the two describe different measures of low flow.
+
+\subsection{Aquifer Geometry and Interannual Memory}
+
+In actively eroding uplands, weathered, permeable bedrock commonly overlies fresh bedrock at a boundary whose relief is tied to hillslope relief and channel incision \cite{RempeDietrich2014,RiebeHahmBrantley2017}. Models that couple lateral groundwater flow, weathering, and landscape evolution predict that transmissivity, aquifer thickness, runoff generation, and the geometry of drainage networks coevolve \cite{HarmanKim2019,HarmanCosans2019,Litwin2022,Litwin2024}. Thin aquifers that drain over fresh bedrock may therefore be widespread in such landscapes.
+
+Landscapes with inherited or constructional permeability can sustain much deeper groundwater circulation. In the Oregon Cascades, thick permeable lava flows host deep groundwater that buffers streamflow against warming \cite{Jefferson2006,Tague2008,Karlstrom2025}. At Sagehen Creek in the Sierra Nevada, hundreds of meters of volcanic deposits discharge spring water with mean ages of decades \cite{Rademacher2005,Kirchner2020}. Low flow can be weakly sensitive to a single year's precipitation both in these deep aquifers and at Rivendell, but for opposite reasons. In deep aquifers, annual recharge is small relative to storage. At Rivendell, groundwater storage is small, reliably recharged, and rapidly drained.
+
+The two cases should differ in their interannual memory and in their response to multiyear drought. Deep aquifers can sustain discharge through drought by depleting storage that must later be replenished \cite{Carroll_2024,Carroll_2025}, and karst aquifers can carry recharge from wet years into subsequent dry years \cite{Tennant2024}. At Rivendell, rapid drainage limits the persistence of groundwater anomalies. Any interannual memory of drought is more likely to reside in the vadose zone, where an unreplenished deficit could delay recharge the following winter, a possibility we did not test.
+
+Where a given catchment falls between the two cases depends on lithology, fracture density, weathering depth, vegetation, and topographic position \cite{LovillInPress,Pedrazasetal2021,Kormos_2015,Armengol_2024}. Distinguishing a thin aquifer in weathered bedrock that drains to the adjacent stream from a deeper groundwater system that spans multiple surface drainages is aided by drilling and long-term monitoring of weathered bedrock, where direct observations remain sparse \cite{GrantDietrich2017}.
+
+\section{Conclusions}
+
+Groundwater storage loss from a hillslope in weathered bedrock at Rivendell was comparable to catchment runoff, both following winter storms and through the summer dry season. An unconfined aquifer draining over fresh bedrock, with transmissivity that increases with water-table height, can account for both stormflow and baseflow. The same nonlinear drainage limits the sensitivity of low flow to annual precipitation. Peak groundwater storage was greater in wetter years, but storage at the end of the wet season was unrelated to annual precipitation. The remaining storage explained most of the variance in subsequent runoff and, together with drainage duration, most of the variance in late-summer flow. A longer dry season may therefore reduce low flow more than modest changes in annual precipitation would. During extreme drought, limited recharge near the ridge showed where replenishment of the vadose zone can fail. We expect low flow to be more sensitive to annual precipitation where recharge is less reliable or where larger aquifers drain slowly, a prediction that remains to be tested at other sites.
+
+Testing the prediction widely will depend on inference, because most hillslopes will never be drilled. Several methods are available. For example, recession analysis describes how catchments drain \cite{Kirchner2009}, storage--discharge relations can be used to estimate recharge \cite{dralle2023inferring}, and storage deficits calculated from precipitation and evapotranspiration indicate whether the subsurface has been replenished \cite{Dralle2021,BenitezNelson2025}. Each has limits. Deficit methods, for instance, are coarse, depend on estimates of evapotranspiration, and do not necessarily separate unsaturated from saturated storage. A broader difficulty is that different arrangements of subsurface storage can produce similar hydrographs, so agreement with streamflow does not establish the mechanism that generated it \cite{Kirchner2006}.
+
+Rivendell and other drilled hillslopes can serve as validation sites for inferential methods. A method could be applied to a drilled site using only streamflow and climate records, and the inferred recharge, storage, and drainage then compared with the observed water table and rock moisture. The most informative set of sites would span the conditions under which we expect low flow to behave differently: hillslopes like Rivendell, hillslopes where recharge fails in dry years \cite{Hahmetal2022}, and landscapes with large, slowly draining aquifers. Drilled sites will remain few, but they can show which runoff mechanisms can be inferred reliably from sparse data and which cannot.
+
+\section*{Open Research}
+The groundwater, neutron-probe, precipitation, and streamflow observations used in this study, the analysis notebooks and scripts, the derived tables, and the figures are archived at Zenodo under a CC BY 4.0 license \cite{DralleRivendellGroundwater2026}. The archive includes daily streamflow for Elder Creek (station 11475560), originally from the U.S. Geological Survey National Water Information System \cite{USGSNWIS}, and daily precipitation from the PRISM Climate Group \cite{PRISM}. The analysis was run in Python.
+
+\acknowledgments
+We thank the University of California Angelo Coast Range Reserve for supporting long-term observations at Rivendell. Funding was provided by an NSERC Discovery Grant and Simon Fraser University. The authors acknowledge assistance from OpenAI and Anthropic models with Python code development and manuscript editing.
+
+\bibliography{references}
+
+\end{document}

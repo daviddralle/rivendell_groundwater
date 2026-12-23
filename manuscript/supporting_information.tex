@@ -1,0 +1,149 @@
+\documentclass[draft,wrr]{agutexSI2019}
+% agutexSI2019 predates the 2023 LaTeX mark mechanism; turn off its page-box check so newer TeX builds compile cleanly
+\ExplSyntaxOn
+\msg_redirect_name:nnn { mark } { infinite-shrinkage } { none }
+\ExplSyntaxOff
+\usepackage{graphicx}
+\setkeys{Gin}{draft=false}
+\authorrunninghead{DRALLE ET AL.}
+\titlerunninghead{RIVENDELL GROUNDWATER: SUPPORTING INFORMATION}
+\begin{document}
+\title{Supporting Information for ``Mechanisms underlying memory in hillslope groundwater storage and runoff''}
+\authors{David N. Dralle\affil{1}, Daniella M. Rempe\affil{2}, W. Jesse Hahm\affil{3}, and William E. Dietrich\affil{4}}
+\affiliation{1}{Pacific Southwest Research Station, USDA Forest Service, Davis, CA, USA}
+\affiliation{2}{Department of Earth and Planetary Sciences, The University of Texas at Austin, Austin, TX, USA}
+\affiliation{3}{Department of Geography, Simon Fraser University, Burnaby, BC, Canada}
+\affiliation{4}{Department of Earth and Planetary Science, University of California, Berkeley, CA, USA}
+\begin{article}
+\noindent\textbf{Contents of this file}
+\begin{enumerate}
+\item Text S1. Site context and borehole characterization
+\item Text S2. Vadose-zone storage and seasonal filling
+\item Text S3. Recession-start criteria and interannual comparison
+\item Tables S1--S3. Borehole materials, vadose storage, and annual recession values
+\item Figures S1--S2. Vadose storage capacity and contrasting wet and dry years
+\end{enumerate}
+
+\noindent\textbf{Text S1. Site context and borehole characterization}
+
+Rivendell was established in 2007 as part of the Keck Hydrowatch project. Since then, various projects at the site have focused on the spatial and temporal pattern of evapotranspiration of the mixed canopy forest \cite{Link2014}, the source of water to vegetation \cite{Oshun2015}, controls on the geochemical composition of groundwater and streamflow \cite{Kim2012, Kim2014, Kim2017}, the extent of the wetted channel in Elder Creek \cite{LovillInPress}, the subsurface stable isotope composition of pore fluids \cite{Oshun2016}, spatial and temporal patterns of groundwater, soil, and bedrock vadose-zone storage \cite{Salve2012}, numerical representation of rapid groundwater flow \cite{VrettasFung2014}, and the development of the weathering front \cite{RempeDietrich2014}.
+
+The underlying geology, mapped as the Coastal Belt of the Franciscan Formation complex \cite{McLaughlin2000, Jayko1989}, consists of marine sedimentary rocks accreted at the North American plate margin and subjected to low-grade metamorphism during burial and exhumation \cite{ErnstMcLaughlin2012}. Most of the site is underlain by nearly vertically dipping argillite, which strikes approximately north-northwest, parallel to the Pacific coast and the belts of the Franciscan complex. Along the eastern divide, a $\sim$10 m thick predominantly sandstone sequence is exposed at the surface and forms a slight topographic ridge. Minor interbeds of sandstone throughout the marine turbidite sequence are common.
+
+\citeA{Kim2014} report that the major primary minerals from deep borehole samples in the argillite are quartz, K-feldspar, plagioclase, and chlorite, while clay minerals in surface soils include illite, Fe-rich chlorite, kaolinite, and mixed-layer illite/montmorillonite. Despite intense tectonic deformation, the area retains mappable bedding, unlike the Central Belt mélange farther east.
+
+The Eel River watershed at this latitude emerged above sea level in the past 2--4 million years \cite{Lock2006}, accompanying the northward migration of the Mendocino Triple Junction. Incision rates along Elder Creek during the Holocene were approximately 0.2 mm yr$^{-1}$, inferred from $^{10}$Be and optically stimulated luminescence data, while Pleistocene erosion rates reached up to 0.4 mm yr$^{-1}$ \cite{Fuller2009}. Uplift rates inferred from marine terrace sequences increase northward, from 0.4 mm yr$^{-1}$ to $>$4 mm yr$^{-1}$ along the coast north of the site \cite{MerrittsBull1989}. Deep-seated landsliding is pervasive and, along with debris flows common in higher-order channels, delivers much of the sediment to the mainstem \cite{Bennett2016}. While Rivendell lacks visible landslide evidence, high-resolution LiDAR topography indicates that the adjacent south-facing slope forms the headwall of a deep-seated landslide.
+
+Samples of soil and rock recovered during drilling were analyzed as hand specimens for evidence of weathering. Samples were logged for lithologic characterization (primarily grain size), color, presence of weathering rinds, coatings, or precipitates, presence of roots, extent of fracturing, and friability. Boreholes were advanced using dry augering and modified standard penetration resistance testing \cite{Rempe2016Thesis}. The penetration test used a 63.5 kg hammer dropped 0.76 m onto a 5.1 cm outside-diameter split-spoon sampler; results are reported as blows per foot for each sampler advance, including values greater than 100 blows ft$^{-1}$, and are therefore interpreted as observations of relative mechanical strength rather than formal ASTM $N$ values. A small subset of chips ($\sim$1.5--3.5 g each) from the topographic divide (Well 15) were also analyzed for grain and envelope (bulk) density via N$_2$-gas and Hg-pycnometry, respectively (Micromeritics Analytical Services, Norcross, GA), which enabled the inference of interconnected porosity.
+
+\noindent\textbf{Text S2. Vadose-zone storage and seasonal filling}
+
+We used CPN 501DR and 503DR Hydroprobes to measure moisture in PVC-lined boreholes sealed at the surface. Surveys sampled at approximately 0.305 m depth intervals, stopping above groundwater or at the borehole bottom. Counts were converted to volumetric water content ($\theta$) using the site barrel calibrations for 2- and 3-inch casing \cite{RempeDietrich2018}. Each observation was matched to its instrument serial number and calibration period. Probes were inter-calibrated to the original instrument by robust regression at depths with little temporal variation. Flagged records, invalid counts, observations without a supported calibration, and physically impossible calibrated values were excluded. Repeated observations at a depth and date were combined by their median; calibration and quality-control records are included with the analysis code.
+
+We calculated the change in bedrock moisture storage ($\Delta S_{bedrock}$) over fixed depth intervals at nine wells (Table \ref{tab:storage_capacities}), using October 25, 2015 as a dry reference. This survey, late in the dry season, had low storage across all nine wells and was also the reference used by \citeA{RempeDietrich2018}. The upper boundary of each interval is at 0.75 m depth, below the typical soil depth; lower boundaries retain repeated coverage of the bedrock vadose zone. A survey was retained only if it spanned the full interval, had no internal sampling gap greater than two measurement intervals (0.61 m), and did not have a recorded water table within that interval. Profiles were linearly interpolated between measured depths and integrated by the trapezoidal rule without extrapolation. Storage is the difference between the survey and reference integrals over identical bounds. The analysis uses surveys from January 2014 through September 2025. Wells 1, 3, and 10 had no neutron-probe survey on October 25, 2015 and were excluded from this storage calculation. These estimates describe the monitored bedrock interval, not all storage above the deepest seasonal water table.
+
+For each well, we fit October--May storage observations against cumulative water-year precipitation with a rising segment followed by a horizontal plateau. The fitted plateau ($S_{bedrock}$) estimates seasonal storage above the dry reference within the monitored interval; it is not a measured upper limit on all unsaturated storage. Previously reported precipitation at the first seasonal groundwater response \cite{RempeDietrich2018} provides a comparison with the progression of wetting.
+
+We added a spatially uniform soil storage estimate of 60 mm, the site average from \citeA{RempeDietrich2018}, to the fitted bedrock storage. The resulting $S_{vz}$ combines the storage of soil and monitored bedrock; unsampled bedrock, including any gap below the local soil base and above 0.75 m, is excluded:
+
+\begin{equation}
+    S_{vz} = S_{soil} + S_{bedrock}
+    \label{eq:svz}
+\end{equation}
+
+For the wet and dry water-year comparison, complete years were aligned by day of water year to calculate the 5th, 25th, 50th, 75th, and 95th percentile envelopes for streamflow and cumulative precipitation. Daily percentile statistics were smoothed with a 30-day centered rolling mean and plotted alongside WY2016 and WY2021 (Figure \ref{fig:hydrograph_summary}).
+
+\noindent\textbf{Text S3. Recession-start criteria and interannual comparison}
+
+We searched January--June of WY2015--2025 for the final detected groundwater response to rainfall. Wet days exceeded 1 mm; wet days separated by no more than three days were grouped, and events had to total at least 10 mm including intervening rainfall. For each well, the baseline was the median of the preceding three days, requiring at least two valid daily values. The response was the maximum daily level during the event and following seven days minus that baseline, requiring at least five valid daily values. An event qualified when at least four wells had adequate records and at least three rose by 0.05 m or more.
+
+The start was the highest complete six-well storage day during days 1--7 after the final qualifying event ended, requiring at least three complete storage days in that window. Initial storage, $S_0$, was the centered three-day median, requiring at least two complete daily storage estimates. If the final response lacked a complete storage estimate, or a later storm had fewer than four usable wells, the year was excluded. WY2020, WY2023, and WY2024 were excluded for incomplete spring states. The retained dates were unchanged at rise thresholds of 0.03 and 0.10 m. A separate July--August check found no later event meeting the response criterion in the eight retained years.
+
+Daily well levels required at least 12 hourly observations. The fixed transect comprised Wells 1, 3, 5, 7, 10, and 15; Well 6 was omitted to maintain a common network across years. We integrated the constrained quadratic water-table profile using the same stream distances and ridge constraint as the summer storage calculation. Subtracting a profile formed from each well's median August--September 2015 level, dividing by profile length, and multiplying by 0.05 and 1000 gave the storage anomaly in millimeters. The same reference was used in every year; it shifts the storage intercept without changing contrasts among years. It is distinct from the October 25, 2015 neutron-probe reference.
+
+Peak storage was the maximum centered three-day median of complete six-well storage between November 1 and May 31, with at least two complete days required in each window. Complete days numbered 177--213 per season, except 136 in WY2025, when gaps at Wells 1, 3, and 10 spanned parts of December through early February; that peak is a minimum estimate. September 1 storage, $S_{Sep}$, was the centered three-day median on that date.
+
+September 1 flow was the median over August 31--September 2, with at least two valid daily values required. Runoff totals include both the selected start and September 1. Table \ref{tab:annual_recession} reports peak, initial, and September 1 storage, elapsed time, runoff, low flow, and rainfall after the start. The daily comparison used every day from the start through September 1 with complete transect storage and runoff (1133 days). The exact permutation $p$ value for the low-flow model is the share of all 40,320 orderings of the eight September 1 flows that gave $R^2$ at least as large as observed. Rainfall or delayed vadose drainage can supply groundwater without producing the net rise required by the event criterion. The selected start therefore identifies the final detected response, not cessation of recharge.
+
+\end{article}
+\clearpage
+
+\begin{table}[htpb]
+\centering
+\caption{Borehole material classes and modified penetration resistance at Rivendell, summarized from \citeA{Rempe2016Thesis}, Figure 4.6 and Table 4.1. Depth ranges describe observations across the borehole network and are not continuous at every well.}
+\label{tab:borehole_characterization}
+\small
+\begin{tabular}{@{}p{0.17\textwidth}p{0.15\textwidth}p{0.40\textwidth}p{0.16\textwidth}@{}}
+\hline
+\textbf{Material zone} & \textbf{Approximate depth range} & \textbf{Diagnostic borehole observations} & \textbf{Mean modified $N$ (blows ft$^{-1}$)} \\
+\hline
+Soil & generally 0--0.75 m & Thin, stony loam to clay loam or silty clay, with roots and macropores common & $\sim$9 \\
+Saprolite & $\sim$0.15--4.25 m & Oxidized and disaggregated argillite retaining bedding; root traces and granular infill common & $\sim$30 \\
+Weathered fractured bedrock & $\sim$0.5--23 m & Harder argillite blocks bounded by fractures, with oxide coatings and fracture infill; fracture density generally decreases with depth & $\sim$130 \\
+Fresh/unweathered bedrock & top at $\sim$3.7--32 m & Dense argillite with little oxidation, fewer fractures, and matrix not easily broken by hand & $\sim$1400 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htpb]
+\centering
+\caption{Fitted seasonal storage within fixed bedrock depth intervals. $n$ is the number of October--May surveys used in each fit. $S_{vz}$ adds the average soil storage at the site, 60 mm, to $S_{bedrock}$; unmonitored bedrock storage is excluded.}
+\label{tab:storage_capacities}
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Well} & \textbf{Depth (m)} & $n$ & \textbf{$S_{bedrock}$ (mm)} & \textbf{$S_{vz}$ (mm)} \\
+\hline
+2 & 0.75--9 & 51 & 259 & 319 \\
+5 & 0.75--10 & 58 & 366 & 426 \\
+6 & 0.75--4.5 & 63 & 139 & 199 \\
+7 & 0.75--4 & 66 & 143 & 203 \\
+12 & 0.75--3 & 50 & 79 & 139 \\
+13 & 0.75--5 & 54 & 111 & 171 \\
+14 & 0.75--5 & 53 & 143 & 203 \\
+15 & 0.75--10 & 76 & 483 & 543 \\
+16 & 0.75--10 & 61 & 235 & 295 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Annual values used in the interannual recession analysis. $P$ is water-year precipitation; $S_{peak}$ is the seasonal peak storage anomaly; $S_0$ is the storage anomaly after the final detected response; $T$ is days from that start to September 1; $S_{Sep}$ is the September 1 storage anomaly; $V$ is cumulative runoff over the interval; $Q_{Sep}$ is September 1 flow; and $P_{after}$ is precipitation from the start through September 1. Storage uses a common fixed reference.}
+\label{tab:annual_recession}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrrrrr}
+\hline
+WY & Start & $P$ & $S_{peak}$ & $S_0$ & $T$ & $S_{Sep}$ & $V$ & $Q_{Sep}$ & $P_{after}$ \\
+ & & mm & mm & mm & days & mm & mm & mm d$^{-1}$ & mm \\
+\hline
+2015 & Feb 10 & 1403 & 225.9 & 217.3 & 203 & 0.0 & 197.3 & 0.090 & 149.4 \\
+2016 & Apr 24 & 2348 & 280.4 & 125.7 & 130 & 24.9 & 62.2 & 0.100 & 50.6 \\
+2017 & Apr 27 & 3385 & 308.2 & 169.9 & 127 & 20.6 & 116.8 & 0.122 & 31.2 \\
+2018 & Apr 17 & 1654 & 255.1 & 173.7 & 137 & 29.7 & 114.4 & 0.121 & 27.4 \\
+2019 & May 23 & 2608 & 296.8 & 209.0 & 101 & 46.0 & 126.3 & 0.186 & 1.8 \\
+2021 & Mar 24 & 1181 & 153.8 & 137.4 & 161 & -3.7 & 67.6 & 0.061 & 36.2 \\
+2022 & Apr 24 & 1649 & 214.8 & 155.4 & 130 & 33.5 & 99.6 & 0.096 & 106.0 \\
+2025 & Apr 02 & 2938 & 260.1 & 225.0 & 152 & 25.6 & 225.8 & 0.103 & 83.0 \\
+\hline
+\end{tabular}
+\end{table}
+\clearpage
+\begin{figure}[htpb]
+    \centering
+    \includegraphics{figures/figure_s1.pdf}
+    \caption{Relationship between cumulative water-year precipitation and dynamic bedrock vadose-zone storage across the hillslope monitoring network. Neutron-probe survey estimates (points) are fitted with a constrained piecewise linear function (solid black line). The plateau estimates seasonal storage above the dry reference within each monitored interval ($S_{bedrock}$; Table \ref{tab:storage_capacities}). Numbers give the fitted plateau for each well. The vertical blue dashed line indicates the mean cumulative precipitation preceding the first seasonal groundwater response, while the shaded blue envelope shows the observed response range (groundwater response data from \citeA{RempeDietrich2018}).}
+    \label{fig:bedrock_capacity}
+\end{figure}
+
+\clearpage
+\begin{figure}[htbp]
+    \centering
+    \includegraphics{figures/figure_s2.pdf}
+    \caption{Contrasting annual hydrologic conditions at the study site. Columns show WY2016 and WY2021; the line for each year is colored by its water-year precipitation, as in main-text Figures 5 and 7, and wells are labeled at the right edge of panels (f) and (h). Rows show daily streamflow, cumulative water-year precipitation, bedrock vadose-zone storage ($\Delta S_{bedrock}$) from neutron-probe surveys, and groundwater depth below ground surface. For streamflow and cumulative precipitation, shaded regions show interannual variability across complete water years, with 5th--95th percentile envelopes in light gray and 25th--75th percentile envelopes in darker gray. The dashed gray line shows the cross-year median. Percentile envelopes and median values were calculated by day of water year and smoothed with a centered 30-day rolling mean.}
+    \label{fig:hydrograph_summary}
+\end{figure}
+\clearpage
+\bibliography{references}
+\end{document}

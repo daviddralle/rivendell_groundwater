@@ -17,6 +17,10 @@ Create the environment with `conda env create -f environment.yml` and activate `
 
 Run `python -m unittest -v test_analysis_utils.py` to check serial-specific calibration matching, fixed-domain integration, and interpolation of complete short gaps. The notebooks write data to `Data/` and figures to `Plots/`, each as a vector PDF for the manuscript and a PNG preview. Figures use Arial where it is installed.
 
+## Manuscript source
+
+`manuscript/` holds the LaTeX text of the article and its Supporting Information. It is on GitHub only and is left out of the Zenodo archive.
+
 ## Inputs and accounting
 
 - `Data/raw/neutron_probe_rivendell_through_wy2025.csv` contains the Rivendell observations used by the paper, selected from the July 13, 2026 frozen export. The subset excludes other sites and observations after September 30, 2025. `source_row` retains the original export row number.
