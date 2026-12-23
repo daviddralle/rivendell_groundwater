@@ -12,6 +12,9 @@ runoff_Sep1_to_minimum_mm_min,0.38221044906534163
 runoff_Sep1_to_minimum_mm_max,8.459494387868265
 fraction_of_V_min,0.0056536039037812505
 fraction_of_V_max,0.06699120747594715
-S_peak_slope_mm_per_100mm_P,5.321676579446678
+S_peak_slope_mm_per_100mm_P,5.321676579446677
 P_range_fold,3.295017665437061
 Qmin_range_fold,3.529411764705884
+summer_2025_storage_loss_simple_mean_mm,232.62636196249997
+P_WY2009_2016_CV,0.3125119052472054
+P_WY2009_2016_range_fold,2.5705809641532755

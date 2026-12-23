@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use these data or notebooks, please cite the archived Zenodo release and the associated manuscript."
-title: "Data and code for: From Storms to Low Flows: Storage and Drainage in a Bedrock Hillslope Aquifer"
+title: "Data and code for: Mechanisms underlying memory in hillslope groundwater storage and runoff"
 version: "0.3.0"
-date-released: "2026-11-10"
+date-released: "2026-12-22"
 authors:
   - family-names: Dralle
     given-names: David N.

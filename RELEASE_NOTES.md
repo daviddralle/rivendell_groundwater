@@ -1,11 +1,12 @@
 # v0.3.0
 
-- Retitled for the manuscript "From Storms to Low Flows: Storage and Drainage in a Bedrock Hillslope Aquifer."
+- Retitled for the manuscript "Mechanisms underlying memory in hillslope groundwater storage and runoff."
 - Added `07_interannual_recession.py`: response-based recession starts, seasonal peak storage, storage after the final detected groundwater response, September 1 storage, runoff volume, and the September 1 low-flow fit for eight complete water years.
 - Added the pooled daily storage-runoff relation for those recessions, exact permutation p values for the annual fits, and a leave-one-year-out check of September 1 flow.
 - Added the precipitation elasticity of annual low flow (WY1991-2025) and redrew the low-flow figure with water-year precipitation as color.
 - Added `08_low_flow_timing_carryover.py`: 35-year tests of low flow against previous-year precipitation, April-June precipitation, and days since the last large storm.
-- Added `09_september_flow_checks.py`: September 1 flow against the annual minimum (WY1991-2025), runoff between September 1 and the minimum, and peak-to-start storage changes for the eight recession years.
+- Added `09_september_flow_checks.py`: September 1 flow against the annual minimum (WY1991-2025), runoff between September 1 and the minimum, and peak-to-start storage changes for the eight recession years. It also gives the summer 2025 storage loss from a simple average of the seven wells, drainage times from 200 and 100 mm of storage, and the variability of annual precipitation in WY2009-2016.
+- Redrew the manuscript and Supporting Information figures in one shared style (`figstyle.py`), as vector PDFs with PNG previews. The two panels of the low-flow figure share a y axis. Plotted data are unchanged.
 - Removed `SHA256SUMS` and the hash fields in the metadata files.
 - Relabeled runoff axes in the seasonal and event storage figures. Numerical results from notebooks 01-03 are unchanged from v0.2.0.
 

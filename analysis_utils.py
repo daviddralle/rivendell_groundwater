@@ -46,5 +46,6 @@ WELL_IDS = [1, 2, 3, 5, 6, 7, 10, 12, 13, 14, 15, 16]
 
 
 def well_colors():
-    import seaborn as sns
-    return dict(zip(WELL_IDS, sns.color_palette('tab20', len(WELL_IDS))))
+    """Fixed well identity colors shared by every figure (see figstyle.py)."""
+    from figstyle import WELL_COLORS
+    return {w: WELL_COLORS[w] for w in WELL_IDS}

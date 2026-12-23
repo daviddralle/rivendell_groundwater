@@ -204,77 +204,95 @@ pd.DataFrame(statistics).to_csv(OUT/'recession_reporting_statistics.csv', index=
 pd.DataFrame(coefficients).to_csv(OUT/'recession_reporting_coefficients.csv', index=False)
 beta = low_fit.params
 
-plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':9,
-    'axes.spines.top':False, 'axes.spines.right':False,
-    'savefig.facecolor':'white', 'pdf.fonttype':42})
+import figstyle as fs
+fs.use()
 
 def ptext(p):
-    return '$p < 0.001$' if p < .001 else f'$p = {p:.3f}$' if p < .1 else f'$p = {p:.2f}$'
+    return '$p$ < 0.001' if p < .001 else f'$p$ = {p:.3f}' if p < .1 else f'$p$ = {p:.2f}'
 
-# Manuscript figure: four panels at page width.
-color = '#168b98'
-year_colors = dict(zip(a.index,plt.get_cmap('tab10').colors))
-fig,axs = plt.subplots(2,2,figsize=(7.4,6.9))
-fig.subplots_adjust(left=.10,right=.98,bottom=.08,top=.95,wspace=.36,hspace=.42)
+# Manuscript figure: four panels at page width. Each year is colored by its
+# water-year precipitation on the same scale used in the low-flow figure.
+year_colors = {y: fs.precip_color(p) for y, p in a.annual_P_mm.items()}
+ycol = [year_colors[y] for y in a.index]
+fig, axs = plt.subplots(2, 2, figsize=(fs.FULL_WIDTH, 5.3), layout='constrained')
+fig.get_layout_engine().set(h_pad=0.08, w_pad=0.08, hspace=0.1, wspace=0.08)
 axs = axs.ravel()
-titles = ['a) Precipitation and storage','b) Initial storage and runoff',
-          'c) Daily storage and runoff','d) September 1 flow']
-for ax,title in zip(axs,titles):
-    ax.set_axisbelow(True); ax.grid(axis='y',color='.92',lw=.6)
-    ax.tick_params(labelsize=8); ax.set_title(title,loc='left',fontsize=9.5,pad=8)
+titles = ['Precipitation and storage', 'Initial storage and runoff',
+          'Daily storage and runoff', 'September 1 flow']
+for ax, letter, title in zip(axs, 'abcd', titles):
+    fs.panel(ax, letter, title)
+
+def year_labels(ax, xs, ys, offsets):
+    for year, xv, yv in zip(a.index, xs, ys):
+        ax.annotate(str(year), (xv, yv), xytext=offsets[year], textcoords='offset points',
+                    fontsize=fs.SMALL, color=fs.INK)
 
 ax = axs[0]
-ax.vlines(a.annual_P_mm,a.S_start_mm,a.S_peak_mm,color='.8',lw=.8,zorder=1)
-ax.scatter(a.annual_P_mm,a.S_peak_mm,s=38,facecolors='white',edgecolors=color,linewidth=1.3,zorder=3,
-    label=f'Seasonal peak: $R^2 = {peak_fit.rsquared:.2f}$; {ptext(peak_fit.f_pvalue)}')
-ax.scatter(a.annual_P_mm,a.S_start_mm,s=38,color=color,edgecolors='#303030',linewidth=.5,zorder=4,
-    label=f'After final response, $S_0$: $R^2 = {storage_fit.rsquared:.2f}$; {ptext(storage_fit.f_pvalue)}')
-xx = np.linspace(a.annual_P_mm.min(),a.annual_P_mm.max(),50)
-for fit,ls in [(peak_fit,'-'),(storage_fit,'--')]:
-    ax.plot(xx,fit.params['const']+fit.params['annual_P_mm']*xx,ls,lw=1.1,color='.4',zorder=2)
-off = {2015:(4,-11),2016:(4,-11),2017:(-27,-4),2018:(5,1),2019:(4,-11),2021:(4,-11),2022:(5,-10),2025:(4,-11)}
-for year,row in a.iterrows():
-    ax.annotate(str(year),(row.annual_P_mm,row.S_start_mm),xytext=off[year],textcoords='offset points',fontsize=7)
-ax.set(xlim=(1000,3650),ylim=(100,390),xlabel='Water-year precipitation (mm)',ylabel='Storage anomaly (mm)')
-ax.legend(loc='upper left',fontsize=7.2,frameon=False,handletextpad=.3,borderaxespad=.2)
+ax.vlines(a.annual_P_mm, a.S_start_mm, a.S_peak_mm, color=fs.FAINT, lw=0.8, zorder=1)
+xx = np.linspace(a.annual_P_mm.min(), a.annual_P_mm.max(), 50)
+for fit, ls in [(peak_fit, '-'), (storage_fit, (0, (4, 2)))]:
+    ax.plot(xx, fit.params['const'] + fit.params['annual_P_mm'] * xx, ls=ls, lw=0.9, color=fs.MUTED, zorder=2)
+ax.scatter(a.annual_P_mm, a.S_peak_mm, s=26, facecolors='white', edgecolors=ycol, linewidth=1.2, zorder=3)
+ax.scatter(a.annual_P_mm, a.S_start_mm, s=26, c=ycol, edgecolors='white', linewidth=0.5, zorder=4)
+year_labels(ax, a.annual_P_mm, a.S_start_mm,
+            {2015: (4, -10), 2016: (4, -10), 2017: (-24, -3), 2018: (5, 1), 2019: (4, -10),
+             2021: (4, -10), 2022: (5, -9), 2025: (4, -10)})
+h_peak = ax.scatter([], [], s=26, facecolors='white', edgecolors=fs.INK, linewidth=1.2)
+h_start = ax.scatter([], [], s=26, color=fs.INK)
+ax.legend([h_peak, h_start],
+          [f'Seasonal peak: $R^2$ = {peak_fit.rsquared:.2f}, {ptext(peak_fit.f_pvalue)}',
+           f'After final response, $S_0$: $R^2$ = {storage_fit.rsquared:.2f}, {ptext(storage_fit.f_pvalue)}'],
+          loc='upper left', handletextpad=0.2, borderaxespad=0.1, labelspacing=0.4)
+ax.set(xlim=(1000, 3650), ylim=(100, 390), xlabel='Water-year precipitation (mm)', ylabel='Storage anomaly (mm)')
 
 ax = axs[1]
-ax.scatter(a.S_start_mm,a.runoff_to_September_mm,s=38,color=color,edgecolors='#303030',linewidth=.5,zorder=3)
-xx = np.linspace(a.S_start_mm.min(),a.S_start_mm.max(),50)
-ax.plot(xx,volume_fit.params['const']+volume_fit.params['S_start_mm']*xx,'--',lw=1.1,color='.4',zorder=1)
-off = {2015:(-30,3),2016:(4,-12),2017:(-31,6),2018:(5,-12),2019:(4,-13),2021:(4,7),2022:(4,-13),2025:(-30,3)}
-for year,row in a.iterrows():
-    ax.annotate(str(year),(row.S_start_mm,row.runoff_to_September_mm),xytext=off[year],textcoords='offset points',fontsize=7)
-ax.text(.03,.97,f'$R^2 = {volume_fit.rsquared:.2f}$; {ptext(volume_fit.f_pvalue)}\n'
-    f'slope = {volume_fit.params["S_start_mm"]:.2f} mm mm$^{{-1}}$',transform=ax.transAxes,va='top',fontsize=8,linespacing=1.6)
-ax.set(xlim=(115,250),ylim=(25,270),xlabel='Initial storage anomaly, $S_0$ (mm)',ylabel='Runoff to September 1 (mm)')
+xx = np.linspace(a.S_start_mm.min(), a.S_start_mm.max(), 50)
+ax.plot(xx, volume_fit.params['const'] + volume_fit.params['S_start_mm'] * xx, ls=(0, (4, 2)), lw=0.9,
+        color=fs.MUTED, zorder=1)
+ax.scatter(a.S_start_mm, a.runoff_to_September_mm, s=26, c=ycol, edgecolors='white', linewidth=0.5, zorder=3)
+year_labels(ax, a.S_start_mm, a.runoff_to_September_mm,
+            {2015: (-26, 3), 2016: (4, -11), 2017: (-27, 5), 2018: (5, -11), 2019: (4, -12),
+             2021: (4, 6), 2022: (4, -12), 2025: (-26, 3)})
+ax.text(.03, .97, f'$R^2$ = {volume_fit.rsquared:.2f}, {ptext(volume_fit.f_pvalue)}\n'
+        f'slope {volume_fit.params["S_start_mm"]:.2f} mm mm$^{{-1}}$', transform=ax.transAxes, va='top',
+        fontsize=fs.SMALL, linespacing=1.5)
+ax.set(xlim=(115, 250), ylim=(25, 270), xlabel='Initial storage anomaly, $S_0$ (mm)',
+       ylabel='Runoff to September 1 (mm)')
 
 ax = axs[2]
-for year,g in daily.groupby('WY'):
-    ax.plot(g.S,g.q,lw=1.2,color=year_colors[year],label=str(year),zorder=2)
-ax.scatter(a.S_September_mm,a.Q_September_mm_day,s=22,c=[year_colors[y] for y in a.index],
-    edgecolors='#303030',linewidth=.6,zorder=4)
-xx = np.linspace(daily.S.min(),daily.S.max(),50)
-ax.plot(xx,np.exp(daily_fit.params['const']+daily_fit.params['S']*xx),'--',lw=1.1,color='.25',zorder=3)
-ax.set_yscale('log')
-ax.text(.97,.04,f'{len(daily)} days; $R^2 = {daily_fit.rsquared:.2f}$ (log flow)',transform=ax.transAxes,ha='right',fontsize=8)
-ax.set(xlabel='Storage anomaly (mm)',ylabel='Runoff (mm/day)')
-ax.legend(loc='upper left',fontsize=7,frameon=False,ncol=2,handlelength=1.2,columnspacing=.8,borderaxespad=.2)
+xx = np.linspace(daily.S.min(), daily.S.max(), 50)
+ax.plot(xx, np.exp(daily_fit.params['const'] + daily_fit.params['S'] * xx), ls=(0, (4, 2)), lw=0.9,
+        color=fs.INK, zorder=3)
+for year, g in daily.groupby('WY'):
+    ax.plot(g.S, g.q, lw=0.9, color=year_colors[year], zorder=2)
+ax.scatter(a.S_September_mm, a.Q_September_mm_day, s=16, c=ycol, edgecolors='white', linewidth=0.5, zorder=4)
+fs.log_axis(ax, 'y')
+ax.text(.97, .04, f'{len(daily)} days, $R^2$ = {daily_fit.rsquared:.2f} (log flow)', transform=ax.transAxes,
+        ha='right', fontsize=fs.SMALL)
+ax.set(xlabel='Storage anomaly (mm)', ylabel='Runoff (mm/day)')
+sm = plt.cm.ScalarMappable(norm=fs.PRECIP_NORM, cmap=fs.PRECIP_CMAP)
+cax = ax.inset_axes([0.05, 0.9, 0.38, 0.035])
+cb = fig.colorbar(sm, cax=cax, orientation='horizontal', ticks=[1000, 2000, 3000])
+cb.outline.set_visible(False)
+cb.ax.tick_params(length=2, width=0.5, labelsize=6.5, pad=1)
+cb.ax.set_title('Water-year precipitation (mm)', fontsize=fs.SMALL - 0.5, pad=2, loc='left')
 
 ax = axs[3]
-ax.scatter(a.Q_September_mm_day,a.fitted_Q_September_mm_day,s=38,color=color,edgecolors='#303030',linewidth=.5,zorder=3)
-off = {2015:(-28,-13),2016:(4,-13),2017:(4,5),2018:(5,-13),2019:(-28,5),2021:(4,5),2022:(-30,0),2025:(4,5)}
-for year,row in a.iterrows():
-    ax.annotate(str(year),(row.Q_September_mm_day,row.fitted_Q_September_mm_day),xytext=off[year],textcoords='offset points',fontsize=7)
-ax.plot([.04,.205],[.04,.205],'--',color='.4',lw=1.1,zorder=1)
-ax.text(.03,.97,f'Initial storage and duration\n$R^2 = {low_fit.rsquared:.2f}$ (log flow); {ptext(low_fit.f_pvalue)}',
-    transform=ax.transAxes,va='top',fontsize=8,linespacing=1.6)
-ax.set(xlim=(.04,.205),ylim=(.04,.205),xlabel='Observed September 1 runoff (mm/day)',ylabel='Fitted September 1 runoff (mm/day)')
-ax.set_xticks([.05,.10,.15,.20]); ax.set_yticks([.05,.10,.15,.20])
-for ax in axs:
-    ax.xaxis.label.set_size(9); ax.yaxis.label.set_size(9)
-for ext in ['pdf','png']:
-    fig.savefig(PLOTS/f'recession_reporting_manuscript.{ext}',dpi=250)
+ax.plot([.04, .205], [.04, .205], ls=(0, (4, 2)), color=fs.MUTED, lw=0.9, zorder=1)
+ax.annotate('1:1', xy=(.195, .195), xytext=(-3, 2), textcoords='offset points', ha='right', va='bottom',
+            fontsize=fs.SMALL, color=fs.MUTED)
+ax.scatter(a.Q_September_mm_day, a.fitted_Q_September_mm_day, s=26, c=ycol, edgecolors='white',
+           linewidth=0.5, zorder=3)
+year_labels(ax, a.Q_September_mm_day, a.fitted_Q_September_mm_day,
+            {2015: (4, -11), 2016: (4, -11), 2017: (4, 5), 2018: (5, -11), 2019: (-8, -13),
+             2021: (-14, 6), 2022: (-28, 0), 2025: (-12, 6)})
+ax.text(.03, .97, f'Initial storage and duration\n$R^2$ = {low_fit.rsquared:.2f} (log flow), {ptext(low_fit.f_pvalue)}',
+        transform=ax.transAxes, va='top', fontsize=fs.SMALL, linespacing=1.5)
+ax.set(xlim=(.04, .205), ylim=(.04, .205), xlabel='Observed September 1 runoff (mm/day)',
+       ylabel='Fitted September 1 runoff (mm/day)')
+ax.set_xticks([.05, .10, .15, .20]); ax.set_yticks([.05, .10, .15, .20])
+ax.set_aspect('equal', adjustable='box')
+fs.save(fig, PLOTS/'recession_reporting_manuscript')
 plt.close(fig)
 
 metadata = {

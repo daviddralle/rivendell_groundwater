@@ -1,4 +1,4 @@
-"""Checks on the September 1 endpoint and on peak-to-start storage changes.
+"""Checks on the September 1 endpoint, storage changes, and drainage rates.
 
 Run after 07 and 08: python 09_september_flow_checks.py
 (1) How closely September 1 flow tracks the annual minimum over the 35-year
@@ -7,6 +7,12 @@ Run after 07 and 08: python 09_september_flow_checks.py
     years, as a depth and as a fraction of start-to-September runoff.
 (3) Storage change and elapsed days between the seasonal peak and the final
     detected response, and storage loss minus runoff, for the same years.
+(4) Summer 2025 storage loss from the arithmetic mean of the seven well
+    declines, for comparison with the fitted quadratic profile (notebook 03).
+(5) Days to lose the first 26 mm of storage below 200 mm and below 100 mm,
+    and the slope of log runoff on storage, for each recession year.
+(6) Variability of annual precipitation in WY2009-2016, the years of the
+    Dralle et al. (2018) water balance.
 Writes Data/september_flow_checks.csv and Data/september_flow_checks_annual.csv.
 """
 from pathlib import Path
@@ -53,6 +59,33 @@ summary.update(
     S_peak_slope_mm_per_100mm_P=100*np.polyfit(rec.annual_P_mm,rec.S_peak_mm,1)[0],
     P_range_fold=lf.Water_Year_Precip_mm.max()/lf.Water_Year_Precip_mm.min(),
     Qmin_range_fold=lf.Minimum_Runoff_mm_day.max()/lf.Minimum_Runoff_mm_day.min())
+
+# (4) arithmetic mean of the declines at the seven summer-profile wells
+SUMMER_WELLS = ['well-1','well-3','well-5','well-6','well-7','well-10','well-15']
+gw = pd.read_csv(DATA/'groundwater_hourly_resampled.csv',index_col=0,parse_dates=True)[SUMMER_WELLS]
+level = gw.loc['2025-04-02':'2025-09-01'].resample('D').mean()
+decline = (level.loc['2025-04-02']-level.loc['2025-09-01']).abs()
+assert decline.notna().all()
+summary['summer_2025_storage_loss_simple_mean_mm'] = 1000*0.05*decline.mean()
+
+# (5) drainage rates from daily transect storage after each recession start
+daily = pd.read_csv(DATA/'recession_daily_storage_flow.csv',parse_dates=['date'])
+def days_to_lose(g,top,loss=26):
+    s = g.set_index('date').S
+    first,last = s.index[s <= top],s.index[s <= top-loss]
+    if s.iloc[0] < top or not len(first) or not len(last):
+        return np.nan
+    return (last[0]-first[0]).days
+by_year = daily.groupby('WY')
+annual['days_to_lose_26mm_below_200mm'] = pd.Series({y:days_to_lose(g,200) for y,g in by_year})
+annual['days_to_lose_26mm_below_100mm'] = pd.Series({y:days_to_lose(g,100) for y,g in by_year})
+annual['log_runoff_storage_slope_per_mm'] = pd.Series({y:np.polyfit(g.S,g.log_q,1)[0] for y,g in by_year})
+
+# (6) annual precipitation, WY2009-2016
+rain = pd.read_csv(DATA/'site_precip_daily.csv',index_col=0,parse_dates=True).precip_mm
+wy_rain = rain.groupby(rain.index.year+(rain.index.month >= 10)).sum().loc[2009:2016]
+summary.update(P_WY2009_2016_CV=wy_rain.std(ddof=1)/wy_rain.mean(),
+    P_WY2009_2016_range_fold=wy_rain.max()/wy_rain.min())
 pd.Series(summary,name='value').rename_axis('quantity').to_csv(DATA/'september_flow_checks.csv')
 annual.to_csv(DATA/'september_flow_checks_annual.csv')
 pd.set_option('display.width',250)

@@ -1,8 +1,8 @@
 # Rivendell weathered-bedrock groundwater analysis
 
-Data and code for **From Storms to Low Flows: Storage and Drainage in a Bedrock Hillslope Aquifer**.
+Data and code for **Mechanisms underlying memory in hillslope groundwater storage and runoff**.
 
-The three numbered notebooks and scripts `07`--`09` reproduce the manuscript analyses. Version 0.2.0 corrected neutron-probe calibration matching, used fixed storage integration intervals, and restricted groundwater interpolation to complete short gaps. Version 0.3.0 adds the interannual recession analysis. The manuscript observation window ends in WY2025.
+The three numbered notebooks and scripts `07`--`09` reproduce the manuscript analyses. Version 0.2.0 corrected neutron-probe calibration matching, used fixed storage integration intervals, and restricted groundwater interpolation to complete short gaps. Version 0.3.0 adds the interannual recession analysis and redraws the figures in one shared style (`figstyle.py`). The manuscript observation window ends in WY2025.
 
 ## Reproduce the paper
 
@@ -13,9 +13,9 @@ Create the environment with `conda env create -f environment.yml` and activate `
 3. `03_groundwater_streamflow_analysis.ipynb`: seasonal groundwater storage, weekly apparent coefficients, wet-season events, and seasonal groundwater peaks.
 4. `python 07_interannual_recession.py`: response-based recession starts, seasonal peak and initial groundwater storage, subsequent runoff, the pooled daily storage–runoff relation, and the fitted September 1 low-flow model. It also writes the manuscript figure and SI annual-values table.
 5. `python 08_low_flow_timing_carryover.py`: 35-year checks of September 1 flow and minimum runoff against previous-year precipitation, April–June precipitation, and days since the last large storm. Writes `Data/low_flow_timing_carryover.csv` and `Data/low_flow_timing_carryover_values.csv`.
-6. `python 09_september_flow_checks.py`: how closely September 1 flow tracks the annual minimum over the 35-year record, runoff between September 1 and the minimum in the eight recession years, and the storage change and elapsed days between the seasonal peak and the final detected response. Writes `Data/september_flow_checks.csv` and `Data/september_flow_checks_annual.csv`.
+6. `python 09_september_flow_checks.py`: how closely September 1 flow tracks the annual minimum over the 35-year record, runoff between September 1 and the minimum in the eight recession years, the storage change and elapsed days between the seasonal peak and the final detected response, the summer 2025 storage loss from a simple average of the seven wells, how many days storage takes to fall 26 mm from 200 and 100 mm, and the variability of annual precipitation in WY2009-2016. Writes `Data/september_flow_checks.csv` and `Data/september_flow_checks_annual.csv`.
 
-Run `python -m unittest -v test_analysis_utils.py` to check serial-specific calibration matching, fixed-domain integration, and interpolation of complete short gaps. The notebooks write data to `Data/` and figures to `Plots/`.
+Run `python -m unittest -v test_analysis_utils.py` to check serial-specific calibration matching, fixed-domain integration, and interpolation of complete short gaps. The notebooks write data to `Data/` and figures to `Plots/`, each as a vector PDF for the manuscript and a PNG preview. Figures use Arial where it is installed.
 
 ## Inputs and accounting
 
@@ -41,4 +41,4 @@ The local checkout also contains earlier exploratory recession and matched-Q ana
 
 ## Citation
 
-Dralle, D. N., Rempe, D. M., Hahm, W. J., & Dietrich, W. E. (2026). *Data and code for: From Storms to Low Flows: Storage and Drainage in a Bedrock Hillslope Aquifer* (v0.3.0). Zenodo. [All versions](https://doi.org/10.5281/zenodo.20361535).
+Dralle, D. N., Rempe, D. M., Hahm, W. J., & Dietrich, W. E. (2026). *Data and code for: Mechanisms underlying memory in hillslope groundwater storage and runoff* (v0.3.0). Zenodo. [All versions](https://doi.org/10.5281/zenodo.20361535).
