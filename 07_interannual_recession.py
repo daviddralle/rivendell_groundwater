@@ -217,10 +217,8 @@ ycol = [year_colors[y] for y in a.index]
 fig, axs = plt.subplots(2, 2, figsize=(fs.FULL_WIDTH, 5.3), layout='constrained')
 fig.get_layout_engine().set(h_pad=0.08, w_pad=0.08, hspace=0.1, wspace=0.08)
 axs = axs.ravel()
-titles = ['Precipitation and storage', 'Initial storage and runoff',
-          'Daily storage and runoff', 'September 1 flow']
-for ax, letter, title in zip(axs, 'abcd', titles):
-    fs.panel(ax, letter, title)
+for ax, letter in zip(axs, 'abcd'):
+    fs.panel(ax, letter)
 
 def year_labels(ax, xs, ys, offsets):
     for year, xv, yv in zip(a.index, xs, ys):
